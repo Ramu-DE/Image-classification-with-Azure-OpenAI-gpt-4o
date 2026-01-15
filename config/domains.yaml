@@ -1,0 +1,129 @@
+# Domain-Specific Classification Configuration
+
+# Flower Classification Domain (Original)
+flowers:
+  classes: 
+    - dandelion
+    - rose
+    - sunflower
+    - daisy
+  
+  prompt_template: |
+    Analyze this flower image carefully. Look at the shape, color, petal structure, and overall appearance.
+    Classify it into one of these flower types: {classes}
+    
+    Consider these characteristics:
+    - Dandelion: Yellow, many thin petals, often spherical seed heads
+    - Rose: Layered petals, thorny stems, various colors
+    - Sunflower: Large yellow petals around dark center, tall stems
+    - Daisy: White petals around yellow center, simple structure
+    
+    Respond with exactly one word from the list above.
+  
+  confidence_threshold: 0.7
+  max_retries: 3
+  description: "Original flower classification domain with 4 classes"
+
+# Animal Classification Domain
+animals:
+  classes:
+    - cat
+    - dog
+    - bird
+    - fish
+    - horse
+  
+  prompt_template: |
+    Identify the animal in this image. Look carefully at the body structure, features, and characteristics.
+    Choose from these animal categories: {classes}
+    
+    Consider these features:
+    - Cat: Feline features, whiskers, pointed ears, flexible body
+    - Dog: Canine features, various breeds, loyal companion animals
+    - Bird: Feathers, wings, beak, ability to fly (usually)
+    - Fish: Aquatic, fins, gills, streamlined body
+    - Horse: Large mammal, hooves, mane, used for riding
+    
+    Respond with exactly one word from the list above.
+  
+  confidence_threshold: 0.8
+  max_retries: 3
+  description: "Animal classification with 5 common animal types"
+
+# Common Objects Domain
+objects:
+  classes:
+    - car
+    - bicycle
+    - chair
+    - table
+    - book
+  
+  prompt_template: |
+    Identify the main object in this image. Focus on the primary object that dominates the image.
+    Select from these object categories: {classes}
+    
+    Object characteristics:
+    - Car: Motor vehicle with wheels, used for transportation
+    - Bicycle: Two-wheeled vehicle powered by pedaling
+    - Chair: Furniture for sitting, has back support
+    - Table: Flat surface supported by legs, used for placing items
+    - Book: Bound collection of pages with text/images
+    
+    Respond with exactly one word from the list above.
+  
+  confidence_threshold: 0.75
+  max_retries: 3
+  description: "Common everyday objects classification"
+
+# Food Classification Domain
+food:
+  classes:
+    - pizza
+    - burger
+    - salad
+    - pasta
+    - dessert
+  
+  prompt_template: |
+    Identify the type of food shown in this image. Look at the ingredients, preparation style, and presentation.
+    Choose from these food categories: {classes}
+    
+    Food characteristics:
+    - Pizza: Flat bread with toppings, usually round
+    - Burger: Sandwich with meat patty between buns
+    - Salad: Mixed vegetables, greens, healthy dish
+    - Pasta: Italian noodles in various shapes with sauce
+    - Dessert: Sweet food, cakes, ice cream, pastries
+    
+    Respond with exactly one word from the list above.
+  
+  confidence_threshold: 0.7
+  max_retries: 3
+  description: "Food classification for common meal types"
+
+# Vehicle Classification Domain
+vehicles:
+  classes:
+    - car
+    - truck
+    - motorcycle
+    - bus
+    - airplane
+  
+  prompt_template: |
+    Identify the type of vehicle in this image. Consider the size, purpose, and design.
+    Select from these vehicle categories: {classes}
+    
+    Vehicle types:
+    - Car: Personal passenger vehicle, 4 wheels
+    - Truck: Large vehicle for cargo transport
+    - Motorcycle: Two-wheeled motor vehicle
+    - Bus: Large passenger vehicle for public transport
+    - Airplane: Aircraft for air travel
+    
+    Respond with exactly one word from the list above.
+  
+  confidence_threshold: 0.8
+  max_retries: 3
+  description: "Vehicle classification for transportation modes"

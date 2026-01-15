@@ -1,0 +1,75 @@
+# Enhanced Image Classification Pipeline Configuration
+
+# Azure OpenAI API Configuration
+api:
+  # API credentials (can be overridden by environment variables)
+  api_key: "${AZURE_OPENAI_API_KEY}"
+  azure_endpoint: "${AZURE_OPENAI_ENDPOINT}"
+  api_version: "2024-10-21"
+  model: "gpt-4o"
+  
+  # Rate limiting and timeouts
+  rate_limit: 60  # requests per minute
+  timeout: 30     # seconds
+  max_retries: 3
+
+# Batch Processing Configuration
+batch:
+  default_size: 10        # images per batch
+  checkpoint_interval: 100 # save checkpoint every N images
+  max_concurrent: 3       # maximum concurrent API calls
+
+# Image Preprocessing Configuration
+preprocessing:
+  max_file_size: 20971520    # 20MB in bytes
+  max_dimensions: [4096, 4096]  # [width, height]
+  default_resize: [1024, 1024]  # [width, height]
+  supported_formats: [".jpg", ".jpeg", ".png", ".webp", ".bmp"]
+  jpeg_quality: 85           # JPEG compression quality (1-100)
+
+# Performance Monitoring Configuration
+monitoring:
+  enable_metrics: true
+  
+  # Alert thresholds
+  alert_thresholds:
+    accuracy: 0.8           # minimum accuracy threshold
+    response_time: 5.0      # maximum response time in seconds
+    error_rate: 0.1         # maximum error rate (0-1)
+    cost_per_hour: 10.0     # maximum cost per hour in USD
+  
+  # Metrics collection
+  metrics_retention_days: 30
+  enable_performance_logging: true
+
+# Export Configuration
+export:
+  default_format: "json"
+  include_metadata: true
+  include_alternatives: true
+  
+  # Output directories
+  results_dir: "results"
+  reports_dir: "reports"
+  checkpoints_dir: "checkpoints"
+
+# Logging Configuration
+logging:
+  level: "INFO"           # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "detailed"      # simple, detailed, json
+  enable_console: true
+  log_file: "logs/classification.log"
+  max_log_size: 10485760  # 10MB
+  backup_count: 5
+
+# System Configuration
+system:
+  temp_dir: "temp"
+  max_memory_usage: 2048  # MB
+  enable_gpu: false       # GPU acceleration (if available)
+  
+# Development/Debug Settings
+debug:
+  save_preprocessed_images: false
+  verbose_api_logging: false
+  enable_profiling: false
